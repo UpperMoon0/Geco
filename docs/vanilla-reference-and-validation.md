@@ -17,14 +17,6 @@ Reference: MC-Modding-Src commit `2e782f8ea29b04094efc76b5a59f51a7174013ee`, Min
 | Datagen | Geco generators | Sorted recursive JSON object keys, preserved arrays, correct output-directory cleanup and propagated failures. |
 | Packaging | Loader metadata and Gradle | MIT license, actual repository URLs, explicit Fabric API dependency, 1.21.1 version bounds, fixed plugin versions and release validation. |
 
-## Validation
-
-Use Java 21. Run `bash gradlew clean build`, `bash gradlew runDatagen`, and check that generated resources have no diff. Install `nbtlib==2.0.4`, then run `python scripts/smoke_server.py fabric` and `python scripts/smoke_server.py neoforge`.
-
-The harness uses only each loader's `build/smoke-server` directory. It verifies persisted normal terrain, exact natural and bonemeal-grown tree silhouettes, obstructed saplings, both marble deposits and protected chest/water cells. The smoke launcher uses the loader directly with production-equivalent resources; ordinary IDE runs retain Architectury hot reload.
-
-The one-log-to-one-wood recipes are retained as existing Geco balance. Trapdoors now craft two.
-
 ## Existing worlds
 
 Released 0.2.0 worlds retain their vanilla generator. Features apply to newly generated terrain. Existing chunks are not rewritten. Worlds from the unreleased dev generator can decode through the compatibility alias, but already-empty chunks remain empty. Back up those worlds before upgrading and repair affected chunks separately.
